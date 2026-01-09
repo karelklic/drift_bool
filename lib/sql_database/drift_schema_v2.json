@@ -1,0 +1,68 @@
+{
+  "_meta": {
+    "description": "This file contains a serialized version of schema entities for drift.",
+    "version": "1.3.0"
+  },
+  "options": {
+    "store_date_time_values_as_text": true
+  },
+  "entities": [
+    {
+      "id": 0,
+      "references": [],
+      "type": "table",
+      "data": {
+        "name": "user_table",
+        "was_declared_in_moor": false,
+        "columns": [
+          {
+            "name": "is_first_login",
+            "getter_name": "isFirstLogin",
+            "moor_type": "bool",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "CHECK (\"is_first_login\" IN (0, 1))",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "CHECK (\"is_first_login\" IN (0, 1))"
+            },
+            "default_dart": "const CustomExpression('TRUE')",
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "is_first_user",
+            "getter_name": "isFirstUser",
+            "moor_type": "bool",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "CHECK (\"is_first_user\" IN (0, 1))",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "CHECK (\"is_first_user\" IN (0, 1))"
+            },
+            "default_dart": "const CustomExpression('FALSE')",
+            "default_client_dart": null,
+            "dsl_features": []
+          }
+        ],
+        "is_virtual": false,
+        "without_rowid": false,
+        "constraints": []
+      }
+    }
+  ],
+  "fixed_sql": [
+    {
+      "name": "user_table",
+      "sql": [
+        {
+          "dialect": "postgres",
+          "sql": "CREATE TABLE IF NOT EXISTS \"user_table\" (\"is_first_login\" boolean NOT NULL DEFAULT true, \"is_first_user\" boolean NOT NULL DEFAULT false);"
+        },
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TABLE IF NOT EXISTS \"user_table\" (\"is_first_login\" INTEGER NOT NULL DEFAULT true CHECK (\"is_first_login\" IN (0, 1)), \"is_first_user\" INTEGER NOT NULL DEFAULT false CHECK (\"is_first_user\" IN (0, 1)));"
+        }
+      ]
+    }
+  ]
+}

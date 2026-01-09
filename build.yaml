@@ -1,0 +1,31 @@
+# This file is quite powerful, see https://pub.dev/packages/build_config.
+targets:
+  $default:
+    builders:
+      drift_dev:
+        # This builder is enabled by default, but we're using the modular
+        # builder in its own target instead.
+        enabled: false
+      drift_dev:analyzer:
+        enabled: true
+        options: &options
+          # always enable this option when using `not_shared`
+          has_separate_analyzer: true
+          store_date_time_values_as_text: true
+          sql:
+            dialects:
+              # We need to support both. SQLite is used on clients, PostgreSQL
+              # on the server.
+              - postgres
+              - sqlite
+          databases:
+            # Required: A name for the database and it's path
+            sql_database: lib/sql_database.dart
+          # The directory where the test files are stored.
+          test_dir: test/
+          # The directory where the schema files are stored.
+          schema_dir: lib/
+      drift_dev:not_shared:
+        enabled: true
+        # We use yaml anchors to give the two builders the same options.
+        options: *options

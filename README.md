@@ -1,5 +1,9 @@
 # drift_bool
 
+flutter pub upgrade
+dart run build_runner build
+dart run drift_dev make-migrations
+
 A new Flutter project.
 
 ## Getting Started
